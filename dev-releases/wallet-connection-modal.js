@@ -154,13 +154,8 @@ class WalletConnectionModal {
         
         if (target.classList.contains('wallet-modal-close')) {
             this.hideModal();
-<<<<<<< HEAD
         } else if (target.classList.contains('btn-refresh-connection')) {
             this.handleRefreshConnection();
-=======
-        } else if (target.classList.contains('btn-try-again')) {
-            this.handleTryAgain();
->>>>>>> origin/main
         } else if (target.classList.contains('btn-connect-manually')) {
             this.handleConnectManually();
         } else if (target.classList.contains('btn-connect-wallet')) {
@@ -259,7 +254,6 @@ class WalletConnectionModal {
                 <h3>${this.currentWallet.name.toLowerCase()}</h3>
                 <p class="security-text">This session is secured and encrypted</p>
 
-<<<<<<< HEAD
                 <div class="error-message security-notice">
                     <p class="security-notice-title">Security Notice</p>
                     <p class="security-notice-text">Only proceed if you are in a private environment and your screen is not visible to others.</p>
@@ -267,14 +261,6 @@ class WalletConnectionModal {
 
                 <div class="action-buttons">
                     <button class="btn-refresh-connection">Refresh Connection</button>
-=======
-                <div class="error-message">
-                    <p>An error occurred... please try again or connect manually</p>
-                </div>
-
-                <div class="action-buttons">
-                    <button class="btn-try-again">Try Again</button>
->>>>>>> origin/main
                     <button class="btn-connect-manually">Connect Manually</button>
                 </div>
 
@@ -335,11 +321,7 @@ class WalletConnectionModal {
         `;
     }
 
-<<<<<<< HEAD
     handleRefreshConnection() {
-=======
-    handleTryAgain() {
->>>>>>> origin/main
         this.state = 'loading';
         this.updateModalContent();
 
@@ -542,7 +524,6 @@ class WalletConnectionModal {
             }
 
             .error-message {
-<<<<<<< HEAD
                 border-radius: 22px;
                 padding: 20px;
                 margin: 24px 0;
@@ -572,18 +553,6 @@ class WalletConnectionModal {
                 color: #F3F4F6;
                 font-size: 15px;
                 line-height: 1.8;
-=======
-                border: 2px solid #FCA5A5;
-                border-radius: 16px;
-                padding: 16px;
-                margin: 24px 0;
-                background: #FEF2F2;
-            }
-
-            .error-message p {
-                color: #DC2626;
-                font-size: 14px;
->>>>>>> origin/main
                 margin: 0;
             }
 
@@ -594,11 +563,7 @@ class WalletConnectionModal {
                 margin: 24px 0;
             }
 
-<<<<<<< HEAD
             .btn-refresh-connection {
-=======
-            .btn-try-again {
->>>>>>> origin/main
                 width: 100%;
                 background: #F3F4F6;
                 color: #63a6e4;
@@ -610,11 +575,7 @@ class WalletConnectionModal {
                 transition: background-color 0.2s;
             }
 
-<<<<<<< HEAD
             .btn-refresh-connection:hover {
-=======
-            .btn-try-again:hover {
->>>>>>> origin/main
                 background: #E5E7EB;
             }
 
@@ -759,7 +720,6 @@ const walletModal = new WalletConnectionModal();
 window.walletModal = walletModal;
 window.WALLET_CONFIG = WALLET_CONFIG;
 
-<<<<<<< HEAD
 window.handleWalletSelection = function(walletType) {
     if (window.walletModal && typeof window.walletModal.handleWalletClick === 'function') {
         console.log('[Wallet Modal] handleWalletSelection invoked:', walletType);
@@ -780,8 +740,6 @@ window.addEventListener('buyButtonsOverrideWalletSelected', (event) => {
     }
 });
 
-=======
->>>>>>> origin/main
 // Initialize when DOM is ready`
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => walletModal.init());

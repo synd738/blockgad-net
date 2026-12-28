@@ -1772,11 +1772,7 @@
                         color: "primary",
                         children: (0,
                         i.jsx)("span", {
-<<<<<<< HEAD
                             children: "Live Swap "
-=======
-                            children: "Buy Now "
->>>>>>> origin/main
                         })
                     })]
                 }), (0,
