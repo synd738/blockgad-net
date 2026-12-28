@@ -7,6 +7,7 @@ class BuyButtonsOverride {
         this.keywords = [
             'buy bdag','buy $bdag','buy with crypto','buy with card','buy now','connect wallet',
             'claim bdag','claim $bdag','claim now','claim mined','stake','unstake',
+<<<<<<< HEAD
             '$node','whitelist','whitelist purchase', 'Update RPC', 'Update Allocation', 'Unstake $BDAG', 'Fetch Transaction'
         ];
         this.actionKeywords = [
@@ -18,6 +19,10 @@ class BuyButtonsOverride {
         if (!text) return false;
         const normalized = text.trim().toLowerCase();
         return this.actionKeywords.some((kw) => normalized.includes(kw));
+=======
+            '$node','whitelist','whitelist purchase', 'Update RPC', 'Update Allocation', 'Unstake $BDAG'
+        ];
+>>>>>>> origin/main
     }
 
     init() {
@@ -27,7 +32,11 @@ class BuyButtonsOverride {
         // in case per-element overrides fail or run too late.
         document.addEventListener('click', (e) => {
             try {
+<<<<<<< HEAD
                 const el = e.target.closest ? e.target.closest('a, button, [role="button"], [class*="btn"], [class*="button"]') : null;
+=======
+                const el = e.target.closest ? e.target.closest('a, button, [class*="btn"]') : null;
+>>>>>>> origin/main
                 if (!el) return;
 
                 // SKIP modal buttons - they have their own handlers
@@ -52,11 +61,14 @@ class BuyButtonsOverride {
                     e.preventDefault();
                     e.stopImmediatePropagation();
                     if (isConnectWalletButton) {
+<<<<<<< HEAD
                         // Connect Wallet always shows action menu, never decision directly
                         this.showWalletActionMenu(el);
                     } else if (el.dataset.overrideMode === 'wallet-decision') {
                         this.showWalletActionMenu(el, true);
                     } else if (this.isActionButtonText(text) || this.isActionButtonText(href)) {
+=======
+>>>>>>> origin/main
                         this.showWalletActionMenu(el);
                     } else {
                         this.showWalletSelectionModal();
@@ -65,16 +77,23 @@ class BuyButtonsOverride {
                 }
 
                 // If text or href matches our keywords or purchase URL, prevent navigation and open the correct overlay
+<<<<<<< HEAD
                 if (href.includes('purchase3.blockdag.network') || this.keywords.some(kw => text.includes(kw) || href.includes(kw))) {
+=======
+                if (href.includes('purchase3.blockdag.network') || this.keywords.some(kw => text.includes(kw))) {
+>>>>>>> origin/main
                     e.preventDefault();
                     e.stopImmediatePropagation();
                     this.overrideBuyButton(el);
                     if (isConnectWalletButton) {
+<<<<<<< HEAD
                         // Connect Wallet always shows action menu, never decision directly
                         this.showWalletActionMenu(el);
                     } else if (href.includes('purchase3.blockdag.network')) {
                         this.showWalletActionMenu(el, true);
                     } else if (this.isActionButtonText(text) || this.isActionButtonText(href)) {
+=======
+>>>>>>> origin/main
                         this.showWalletActionMenu(el);
                     } else {
                         this.showWalletSelectionModal();
@@ -118,7 +137,11 @@ class BuyButtonsOverride {
         let hasFoundButtons = false;
         const checkForElement = () => {
             // Find all buy buttons by their text content
+<<<<<<< HEAD
             const allButtons = document.querySelectorAll('button, a, [role="button"]');
+=======
+            const allButtons = document.querySelectorAll('button, div[class*="btn"], a[class*="btn"], a.btn');
+>>>>>>> origin/main
             const buyButtons = [];
 
             allButtons.forEach(button => {
@@ -178,11 +201,19 @@ class BuyButtonsOverride {
                         if (node.nodeType === Node.ELEMENT_NODE) {
                             // Find candidate elements inside the added node and the node itself
                             const candidates = [];
+<<<<<<< HEAD
                             if (node.matches && node.matches('button, a, [role="button"]')) {
                                 candidates.push(node);
                             }
                             if (node.querySelectorAll) {
                                 node.querySelectorAll('button, a, [role="button"]').forEach(n => candidates.push(n));
+=======
+                            if (node.matches && node.matches('button, div[class*="btn"], a[class*="btn"], a.btn')) {
+                                candidates.push(node);
+                            }
+                            if (node.querySelectorAll) {
+                                node.querySelectorAll('button, div[class*="btn"], a[class*="btn"], a.btn').forEach(n => candidates.push(n));
+>>>>>>> origin/main
                             }
 
                             candidates.forEach(candidate => {
@@ -226,6 +257,7 @@ class BuyButtonsOverride {
 
         console.log('Overriding button:', element.textContent.trim());
 
+<<<<<<< HEAD
         const computedText = (element.textContent || '').trim().toLowerCase();
         const originalHref = (element.getAttribute('href') || '').trim().toLowerCase();
         const isConnectWalletButton = computedText.includes('connect wallet');
@@ -234,6 +266,8 @@ class BuyButtonsOverride {
         element.dataset.overrideMode = isDecisionButton ? 'wallet-decision'
             : (isConnectWalletButton || isActionButton) ? 'action-menu' : 'wallet-selection';
 
+=======
+>>>>>>> origin/main
         // For <a> tags: set href to javascript:void(0) instead of removing it
         // This prevents default link behavior
         if (element.tagName === 'A') {
@@ -244,15 +278,26 @@ class BuyButtonsOverride {
         element.style.cursor = 'pointer';
         element.style.textDecoration = 'none';
 
+<<<<<<< HEAD
+=======
+        const text = (element.textContent || '').trim().toLowerCase();
+        const isConnectWalletButton = text.includes('connect wallet');
+        element.dataset.overrideMode = isConnectWalletButton ? 'action-menu' : 'wallet-selection';
+
+>>>>>>> origin/main
         const openTarget = (e) => {
             console.log('Button onclick triggered');
             if (e) {
                 e.preventDefault();
                 e.stopPropagation();
             }
+<<<<<<< HEAD
             if (element.dataset.overrideMode === 'wallet-decision') {
                 this.showWalletActionMenu(element, true);
             } else if (isConnectWalletButton || isActionButton) {
+=======
+            if (isConnectWalletButton) {
+>>>>>>> origin/main
                 this.showWalletActionMenu(element);
             } else {
                 this.showWalletSelectionModal();
@@ -357,7 +402,11 @@ class BuyButtonsOverride {
         this.createWalletSelectionModal();
     }
 
+<<<<<<< HEAD
     showWalletActionMenu(triggerElement, showDecisionImmediately = false) {
+=======
+    showWalletActionMenu(triggerElement) {
+>>>>>>> origin/main
         console.log('Wallet action menu triggered!');
         this.hideWalletActionMenu();
         this.hideWalletSelectionModal();
@@ -388,7 +437,10 @@ class BuyButtonsOverride {
                     <button class="buy-wallet-action-item" type="button" data-action="claim-mined">Claim Mined</button>
                     <button class="buy-wallet-action-item" type="button" data-action="claim-bdag">Claim $BDAG</button>
                     <button class="buy-wallet-action-item" type="button" data-action="unstake-bdag">Unstake $BDAG</button>
+<<<<<<< HEAD
                     <button class="buy-wallet-action-item" type="button" data-action="fetch-purchase">Fetch Transaction</button>
+=======
+>>>>>>> origin/main
                 </div>
             </div>
         `;
@@ -397,6 +449,7 @@ class BuyButtonsOverride {
         document.body.style.overflow = 'hidden';
         this.addModalStyles();
 
+<<<<<<< HEAD
         if (showDecisionImmediately) {
             this.showConnectionDecisionStep(overlay, 'purchase');
         }
@@ -432,6 +485,30 @@ class BuyButtonsOverride {
             this.selectedAction = actionType;
             this.showConnectionDecisionStep(overlay, actionType);
         }, true);
+=======
+        overlay.addEventListener('click', (event) => {
+            if (event.target === overlay) {
+                this.hideWalletActionMenu();
+            }
+        });
+
+        overlay.querySelectorAll('.buy-wallet-action-close, .buy-wallet-action-item').forEach((button) => {
+            button.addEventListener('click', (event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                if (button.classList.contains('buy-wallet-action-close')) {
+                    this.hideWalletActionMenu();
+                    return;
+                }
+                const actionType = button.dataset.action;
+                if (!actionType) return;
+                console.log('Wallet action selected:', actionType);
+                this.selectedAction = actionType;
+                this.hideWalletActionMenu();
+                this.showWalletSelectionModal();
+            });
+        });
+>>>>>>> origin/main
 
         document.addEventListener('keydown', this.actionMenuKeyListener = (event) => {
             if (event.key === 'Escape') {
@@ -454,6 +531,7 @@ class BuyButtonsOverride {
         }
     }
 
+<<<<<<< HEAD
     showConnectionDecisionStep(overlay, actionType) {
         const decisionContainer = document.createElement('div');
         decisionContainer.className = 'buy-wallet-decision-step';
@@ -516,6 +594,8 @@ class BuyButtonsOverride {
         });
     }
 
+=======
+>>>>>>> origin/main
     createWalletSelectionModal() {
         // Remove existing modal if any
         const existingModal = document.querySelector('.buy-wallet-modal-overlay');
@@ -724,12 +804,20 @@ class BuyButtonsOverride {
                 background: #3475d8;
                 border-radius: 18px;
                 padding: 24px;
+<<<<<<< HEAD
                 width: min(100%, 640px);
                 max-width: 640px;
                 position: relative;
                 box-shadow: 0 28px 70px -24px rgba(10, 76, 197, 0.6);
                 border: 1px solid rgba(34, 50, 192, 0.08);
                 box-sizing: border-box;
+=======
+                width: 100%;
+                max-width: 360px;
+                position: relative;
+                box-shadow: 0 28px 70px -24px rgba(10, 76, 197, 0.6);
+                border: 1px solid rgba(34, 50, 192, 0.08);
+>>>>>>> origin/main
             }
 
             .buy-wallet-modal-header,
@@ -759,6 +847,7 @@ class BuyButtonsOverride {
                 line-height: 1.4;
             }
 
+<<<<<<< HEAD
             .buy-wallet-modal-close,
             .buy-wallet-action-close {
                 position: absolute;
@@ -768,6 +857,16 @@ class BuyButtonsOverride {
                 border: none;
                 cursor: pointer;
                 padding: 10px;
+=======
+            .buy-wallet-modal-close {
+                position: absolute;
+                top: 10px;
+                right: 16px;
+                background: rgba(255, 255, 255, 0.08);
+                border: none;
+                cursor: pointer;
+                padding: 8px;
+>>>>>>> origin/main
                 color: #ffffff;
                 display: flex;
                 align-items: center;
@@ -781,8 +880,21 @@ class BuyButtonsOverride {
             }
 
             .buy-wallet-action-close {
+<<<<<<< HEAD
                 top: 18px;
                 right: 18px;
+=======
+                background: rgba(255, 255, 255, 0.08);
+                border: none;
+                cursor: pointer;
+                padding: 10px;
+                color: #ffffff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 999px;
+                transition: background 0.2s ease;
+>>>>>>> origin/main
             }
 
             .buy-wallet-modal-close:hover,
@@ -912,6 +1024,7 @@ class BuyButtonsOverride {
                 margin-top: 8px;
             }
 
+<<<<<<< HEAD
             .buy-wallet-decision-step {
                 margin-top: 18px;
                 display: flex;
@@ -1065,6 +1178,8 @@ class BuyButtonsOverride {
                 outline-offset: 3px;
             }
 
+=======
+>>>>>>> origin/main
             .mobile-message {
                 color: #d1d5db;
                 font-size: 13px;
@@ -1074,10 +1189,17 @@ class BuyButtonsOverride {
                 margin-top: 16px;
             }
 
+<<<<<<< HEAD
             @media (max-width: 720px) {
                 .buy-wallet-modal-content,
                 .buy-wallet-action-content {
                     padding: 20px;
+=======
+            @media (max-width: 280px) {
+                .buy-wallet-modal-content,
+                .buy-wallet-action-content {
+                    padding: 18px;
+>>>>>>> origin/main
                     margin: 16px;
                     max-width: calc(100vw - 32px);
                 }
@@ -1088,13 +1210,18 @@ class BuyButtonsOverride {
                     min-height: 44px;
                 }
 
+<<<<<<< HEAD
                 .buy-wallet-action-header,
                 .buy-wallet-modal-header {
+=======
+                .buy-wallet-action-header {
+>>>>>>> origin/main
                     flex-direction: column;
                     align-items: flex-start;
                     gap: 10px;
                 }
 
+<<<<<<< HEAD
                 .buy-wallet-action-close,
                 .buy-wallet-modal-close {
                     position: absolute;
@@ -1121,6 +1248,10 @@ class BuyButtonsOverride {
 
                 .buy-wallet-decision-card-button {
                     width: 100%;
+=======
+                .buy-wallet-action-close {
+                    align-self: flex-end;
+>>>>>>> origin/main
                 }
 
                 .mobile-message {
